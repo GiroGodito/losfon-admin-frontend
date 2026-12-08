@@ -219,7 +219,7 @@ export const DashboardLayout: React.FC = () => {
             className={`
               fixed md:sticky
               top-16 md:top-0
-              z-50
+              z-40
               h-[calc(100vh-4rem)] md:h-full
               w-72
               bg-gray-900/95 backdrop-blur-sm border-r border-gray-800
