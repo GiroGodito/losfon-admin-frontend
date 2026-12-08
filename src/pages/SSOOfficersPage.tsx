@@ -1,5 +1,4 @@
-// // src/pages/SSOOfficersPage.tsx
-// import React, { useState, useEffect } from 'react';
+// import { useState, useEffect } from 'react';
 // import { useOfficers } from '../hooks/useOfficers';
 // import { OfficerList } from '../components/sso-officers/OfficerList';
 // import { Modal } from '../components/common/Modal';
@@ -7,7 +6,8 @@
 // import type { SSOfficer } from '../types/sso-officer.types';
 // import { usePrintSettings } from '../hooks/usePrintSettings';
 // import { Button } from '../components/common/Button';
-// import { UserGroupIcon, PlusIcon } from '@heroicons/react/24/outline';
+// import { PlusIcon } from '@heroicons/react/24/outline';
+// import { ConfirmDialog } from '../components/common/ConfirmDialog';
 
 // export const SSOOfficersPage = () => {
 //   const {
@@ -24,6 +24,9 @@
 //   const { defaultOfficer } = usePrintSettings();
 //   const [isModalOpen, setIsModalOpen] = useState(false);
 //   const [editingOfficer, setEditingOfficer] = useState<SSOfficer | null>(null);
+
+//   const [deleteId,setDeleteId] = useState<number | null>(null);
+//   const [isDeleting, setIsDeleting] = useState(false);
 
 //   useEffect(() => {
 //     console.log('📋 Officers updated in page:', officers);
@@ -67,7 +70,7 @@
 
 //   return (
 //     <div className="space-y-6">
-//       {/* ✅ ONE CONTAINER: Title, Description, and Button ALL together */}
+//       {/* ONE CONTAINER: Title, Description, and Button ALL together */}
 //       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
 //         {/* Left side: Icon + Title + Description (stacked vertically) */}
 //         <div className="flex items-start gap-2">
@@ -117,6 +120,7 @@
 //     </div>
 //   );
 // };
+
 // src/pages/SSOOfficersPage.tsx
 import { useState, useEffect } from 'react';
 import { useOfficers } from '../hooks/useOfficers';
@@ -127,6 +131,7 @@ import type { SSOfficer } from '../types/sso-officer.types';
 import { usePrintSettings } from '../hooks/usePrintSettings';
 import { Button } from '../components/common/Button';
 import { PlusIcon } from '@heroicons/react/24/outline';
+import { ConfirmDialog } from '../components/common/ConfirmDialog';
 
 export const SSOOfficersPage = () => {
   const {
@@ -143,6 +148,9 @@ export const SSOOfficersPage = () => {
   const { defaultOfficer } = usePrintSettings();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingOfficer, setEditingOfficer] = useState<SSOfficer | null>(null);
+
+  const [deleteId, setDeleteId] = useState<number | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
     console.log('📋 Officers updated in page:', officers);
@@ -176,11 +184,22 @@ export const SSOOfficersPage = () => {
     }
   };
 
-  const handleDelete = async (id: number) => {
+  // 1. Opens the confirmation dialog instead of deleting immediately
+  const handleDeleteClick = (id: number) => {
+    setDeleteId(id);
+  };
+
+  // 2. Runs when the user clicks "Confirm" inside ConfirmDialog
+  const handleConfirmDelete = async () => {
+    if (deleteId === null) return;
+    setIsDeleting(true);
     try {
-      await deleteOfficer(id);
+      await deleteOfficer(deleteId);
+      setDeleteId(null);
     } catch (error) {
       console.error('Delete error:', error);
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -209,7 +228,7 @@ export const SSOOfficersPage = () => {
         pagination={pagination}
         defaultOfficerId={defaultOfficer?.officerId}
         onEdit={handleEdit}
-        onDelete={handleDelete}
+        onDelete={handleDeleteClick}
         onAdd={undefined}
         onFilter={applyFilters}
         onPageChange={goToPage}
@@ -233,6 +252,19 @@ export const SSOOfficersPage = () => {
           }}
         />
       </Modal>
+
+      {/* 3. Render the confirmation dialog */}
+      <ConfirmDialog
+        isOpen={deleteId !== null}
+        onClose={() => setDeleteId(null)}
+        onConfirm={handleConfirmDelete}
+        title="Delete SSO Officer"
+        message="Are you sure you want to delete this officer?"
+        confirmLabel="Confirm"
+        cancelLabel="Cancel"
+        variant="danger"
+        isLoading={isDeleting}
+      />
     </div>
   );
 };
