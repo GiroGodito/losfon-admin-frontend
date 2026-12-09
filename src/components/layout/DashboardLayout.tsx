@@ -296,12 +296,13 @@ export const DashboardLayout: React.FC = () => {
             </div>
           </aside>
 
-          <main className="flex-1 min-h-0 overflow-y-auto p-4 md:p-6">
-            <Outlet />
+         <main className="flex-1 min-h-0 overflow-y-auto flex flex-col">
+            <div className="flex-1 p-4 md:p-6">
+              <Outlet />
+            </div>
+            <Footer />
           </main>
         </div>
-
-        <Footer />
       </div>
 
       <ConfirmDialog
