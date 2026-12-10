@@ -2,6 +2,7 @@
 export interface LostItem {
   id: number;
   itemDescription: string;
+  location: string; //newly added as of December 10, 2026
   dateReported: string;
   reportedBy: string;
   contactNumber: string;
@@ -19,6 +20,7 @@ export interface LostItem {
 
 export interface CreateLostItemRequest {
   itemDescription: string;
+  location: string; //newly added as of December 10, 2026
   reportedBy?: string;
   contactNumber?: string;
   filePath?: string | null;
@@ -28,6 +30,7 @@ export interface CreateLostItemRequest {
 export interface UpdateLostItemRequest {
   id: number;
   itemDescription: string;
+  location: string; //newly added as of December 10, 2026
   reportedBy: string;
   contactNumber: string;
   filePath?: string | null;
