@@ -8,7 +8,7 @@ import { useToast } from '../../hooks/useToast';
 import { uploadApi } from '../../api/upload';
 import { userApi } from '../../api/lost-items';
 import type { UserDropdownDto } from '../../api/lost-items';
-import { InformationCircleIcon, UserIcon, CheckCircleIcon } from '@heroicons/react/24/outline';
+import { InformationCircleIcon, UserIcon, CheckCircleIcon, MapPinIcon } from '@heroicons/react/24/outline'; //newly added MapPinIcon as of December 10, 2026
 
 // ==============================================
 // DEBOUNCE HOOK
@@ -28,6 +28,7 @@ function useDebounce<T>(value: T, delay: number): T {
 interface CreateLostItemFormProps {
   onSubmit: (data: {
     itemDescription: string;
+    location: string; //newly added as of December 10, 2026
     reportedBy?: string;
     contactNumber?: string;
     filePath?: string | null;
@@ -45,6 +46,7 @@ export const CreateLostItemForm: React.FC<CreateLostItemFormProps> = ({
 }) => {
   // ============ FORM STATE ============
   const [description, setDescription] = useState('');
+  const [location, setLocation] = useState(''); //newly added as of December 10, 2026
   const [contactNumber, setContactNumber] = useState('');
   const [selectedUserId, setSelectedUserId] = useState<number | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -198,6 +200,12 @@ export const CreateLostItemForm: React.FC<CreateLostItemFormProps> = ({
       showToast('Please describe the item', 'error');
       return;
     }
+
+    //newly added as of December 10, 2026
+    if (!location.trim()) {
+       showToast('Please provide last known location', 'error'); 
+       return;
+    }
     
     if (!selectedUserId) {
       showToast('Please select a user', 'error');
@@ -214,6 +222,7 @@ export const CreateLostItemForm: React.FC<CreateLostItemFormProps> = ({
     
     await onSubmit({
       itemDescription: description.trim(),
+      location: location.trim(),
       reportedBy: selectedUser?.fullName || 'Unknown User',
       contactNumber: contactNumber.trim(),
       filePath: imageUrl,
@@ -222,6 +231,7 @@ export const CreateLostItemForm: React.FC<CreateLostItemFormProps> = ({
 
     // Reset form
     setDescription('');
+    setLocation('');
     setContactNumber('');
     setSelectedUserId(null);
     setSelectedUserInfo(null);
@@ -309,6 +319,25 @@ export const CreateLostItemForm: React.FC<CreateLostItemFormProps> = ({
         )}
       </div>
 
+      {/**NEWLY ADDED AS OF DECEMBER 10, 2026 */}
+      <div>
+      <label className="block text-sm font-medium text-gray-300 mb-1.5 text-left">
+        Last Known Location <span className="text-red-400">*</span>
+      </label>
+      <div className="relative">
+        <MapPinIcon className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <input
+          type="text"
+          value={location}
+          onChange={(e) => setLocation(e.target.value)}
+          maxLength={200}
+          className="w-full pl-10 pr-4 py-2.5 bg-gray-800/50 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all text-sm"
+          placeholder="Where was the item lost? (e.g., Main Library 2nd Floor)"
+          required
+        />
+      </div>
+    </div>
+
       {/* ===== CONTACT NUMBER - AUTO-FILLED ===== */}
       <div>
         <Input
@@ -339,7 +368,7 @@ export const CreateLostItemForm: React.FC<CreateLostItemFormProps> = ({
         variant="primary"
         fullWidth
         isLoading={isLoading || isUploading}
-        disabled={!description.trim() || !selectedUserId || !contactNumber.trim()}
+        disabled={!description.trim() || !location.trim() || !selectedUserId || !contactNumber.trim()} //newly added !location.trim() as of December 10, 2026
         className="py-2.5 text-sm font-semibold"
       >
         {isUploading ? 'Uploading Image...' : 'Report Lost Item'}

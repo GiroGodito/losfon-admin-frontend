@@ -5,7 +5,7 @@ import { Badge } from '../common/Badge';
 import { Button } from '../common/Button';
 import { useNavigate } from 'react-router-dom';
 import { formatDate } from '../../lib/date';
-import { CalendarIcon, UserIcon, PhoneIcon } from '@heroicons/react/24/outline';
+import { CalendarIcon, UserIcon, PhoneIcon, MapPinIcon } from '@heroicons/react/24/outline'; //newly added MapPinIcon as of December 10, 2026
 
 interface LostItemCardProps {
   item: LostItem;
@@ -128,6 +128,13 @@ export const LostItemCard: React.FC<LostItemCardProps> = ({
             <CalendarIcon className="w-4 h-4 text-gray-500 flex-shrink-0" />
             <span className="text-xs">{formatDate(item.dateReported)}</span>
           </div>
+
+          {item.location && (
+            <div className="flex items-center justify-center gap-2 text-sm text-gray-400">
+              <MapPinIcon className="w-4 h-4 text-green-400 flex-shrink-0" />
+              <span className="text-xs break-words whitespace-normal">{item.location}</span>
+            </div>
+          )}
           
           <div className="flex items-center justify-center gap-2 text-sm text-gray-400">
             <UserIcon className="w-4 h-4 text-gray-500 flex-shrink-0" />
