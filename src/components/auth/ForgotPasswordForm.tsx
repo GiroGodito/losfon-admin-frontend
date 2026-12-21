@@ -59,7 +59,6 @@ export const ForgotPasswordForm = () => {
             >
               <span className="text-green-400 font-bold text-2xl transition-colors">LF</span>
             </div>
-            <h2 className="text-xl font-semibold text-white">Forgot password</h2>
             <p className="text-gray-400 text-sm mt-1">
               Enter your email and we&apos;ll send you a reset link
             </p>
@@ -90,7 +89,7 @@ export const ForgotPasswordForm = () => {
                 </div>
                 <input
                   type="email"
-                  placeholder="Admin Email Address"
+                  placeholder="Enter email address"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required

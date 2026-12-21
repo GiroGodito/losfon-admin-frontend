@@ -173,7 +173,6 @@ export const ResetPasswordForm = () => {
             >
               <span className="text-green-400 font-bold text-2xl transition-colors">LF</span>
             </div>
-            <h2 className="text-xl font-semibold text-white">Reset password</h2>
             <p className="text-gray-400 text-sm mt-1">Choose a new password for your account</p>
           </div>
 
