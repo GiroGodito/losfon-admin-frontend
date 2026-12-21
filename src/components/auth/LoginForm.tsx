@@ -1,6 +1,6 @@
 // src/components/auth/LoginForm.tsx
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { Button } from '../common/Button';
 import { useToast } from '../../hooks/useToast';
@@ -128,6 +128,15 @@ export const LoginForm = () => {
                   <EyeIcon className="h-5 w-5" />
                 )}
               </button>
+            </div>
+
+            <div className="flex justify-end -mt-2">
+              <Link
+                to="/forgot-password"
+                className="text-xs text-gray-400 hover:text-white hover:underline underline-offset-2 transition-colors"
+              >
+                Forgot password?
+              </Link>
             </div>
 
             <Button
