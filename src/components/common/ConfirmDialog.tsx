@@ -34,16 +34,22 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   };
 
   const iconStyles = {
-    danger: 'text-red-400',
-    warning: 'text-yellow-400',
-    info: 'text-blue-400',
+    danger: 'border border-red-500/20 bg-red-500/10 text-red-400',
+    warning: 'border border-yellow-500/20 bg-yellow-500/10 text-yellow-400',
+    info: 'border border-blue-500/20 bg-blue-500/10 text-blue-400',
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} size="sm" showCloseButton={false}>
-      <div className="text-center">
-        <div className={`mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gray-800 ${iconStyles[variant]}`}>
-          <ExclamationTriangleIcon className="h-6 w-6" />
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      size="sm"
+      showCloseButton={false}
+      className="!bg-[#141824] border border-slate-700/60"
+    >
+      <div className="py-3 text-center">
+        <div className={`mx-auto flex h-12 w-12 items-center justify-center rounded-full ${iconStyles[variant]}`}>
+          <ExclamationTriangleIcon className="h-5 w-5" />
         </div>
         <h3 className="mt-4 text-lg font-semibold text-white">{title}</h3>
         <p className="mt-2 text-sm text-gray-400">{message}</p>
